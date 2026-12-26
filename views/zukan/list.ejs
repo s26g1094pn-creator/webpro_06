@@ -1,0 +1,26 @@
+<section class="hero">
+  <div class="lead"><%= catalog.lead %></div>
+  <h1><%= catalog.title %></h1>
+  <p><%= catalog.intro %></p>
+</section>
+<div class="tools">
+  <h2>登録一覧 <span id="count" aria-live="polite"><%= records.length %>件</span></h2>
+  <label class="search">
+    <svg aria-hidden="true"><use href="#search"/></svg>
+    <input type="search" aria-label="キーワード検索" placeholder="キーワードで検索">
+  </label>
+  <a class="btn primary" href="<%= base %>/new"><svg aria-hidden="true"><use href="#plus"/></svg>新規追加</a>
+</div>
+<div class="grid">
+  <% for (const row of records) { %>
+    <a class="card" href="<%= base %>/<%= row.id %>" data-text="<%= Object.values(row).join(' ') %>">
+      <div class="meta"><span class="number">No. <%= String(row.id).padStart(3, '0') %></span>
+        <% if (catalog.rating) { %><%- include("rating", { row }) %><% } %>
+      </div>
+      <h3><%= row[catalog.name] %></h3>
+      <p><%= row[catalog.note] %></p>
+      <svg class="goto" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+  <% } %>
+</div>
+<p id="empty" <%= records.length ? "hidden" : "" %>><%= records.length ? "一致するデータがありません。検索語を変えてください。" : "まだ登録がありません。「新規追加」から登録できます。" %></p>

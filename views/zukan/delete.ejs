@@ -1,0 +1,10 @@
+<form class="panel" method="post" data-base="<%= base %>" data-id="<%= item.id %>" data-method="DELETE">
+  <h1>このデータを削除しますか？</h1>
+  <p>削除したデータは元に戻せません。</p>
+  <div class="target"><strong>No. <%= item.id %>　<%= item[catalog.name] %></strong><p><%= item[catalog.note] %></p></div>
+  <p role="alert"></p>
+  <div class="actions">
+    <a class="btn" href="<%= base %>/<%= item.id %>">キャンセル</a>
+    <button class="btn remove">削除する</button>
+  </div>
+</form>

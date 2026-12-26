@@ -1,0 +1,4 @@
+<span class="rating"><%= catalog.fields[catalog.rating] %>
+  <span class="dots" aria-hidden="true"><% for (let n = 1; n <= 5; n++) { %><i class="<%= n <= row[catalog.rating] ? 'filled' : '' %>"></i><% } %></span>
+  <b><%= row[catalog.rating] %></b> / 5
+</span>

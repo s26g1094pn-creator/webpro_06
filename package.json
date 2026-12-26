@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node app5.js",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "final": "node final.js"
   },
   "dependencies": {
     "ejs": "^3.1.10",

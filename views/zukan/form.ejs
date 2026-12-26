@@ -1,0 +1,29 @@
+<form class="panel" method="post" data-base="<%= base %>" data-id="<%= item?.id %>" data-method="<%= item ? 'PUT' : 'POST' %>">
+  <h1><%= item ? "編集" : "新規追加" %></h1>
+  <p>すべての項目を入力してください。</p>
+  <% for (const [key, label] of Object.entries(catalog.fields)) { %>
+    <% if (key === catalog.rating) { %>
+      <fieldset>
+        <legend><%= label %> <small>1が最低、5が最高</small></legend>
+        <div class="scale">
+          <% for (let n = 1; n <= 5; n++) { %>
+            <label><input type="radio" name="<%= key %>" value="<%= n %>" required <%= item?.[key] === n ? 'checked' : '' %>><span><%= n %></span></label>
+          <% } %>
+        </div>
+      </fieldset>
+    <% } else { %>
+      <label class="field"><%= label %> <small><%= key === catalog.name ? 60 : 500 %>文字以内</small>
+        <% if (key === catalog.name) { %>
+          <input name="<%= key %>" type="text" required maxlength="60" value="<%= item?.[key] %>" placeholder="例）<%= catalog.examples[0][key] %>">
+        <% } else { %>
+          <textarea name="<%= key %>" required maxlength="500" rows="3" placeholder="例）<%= catalog.examples[0][key] %>"><%= item?.[key] %></textarea>
+        <% } %>
+      </label>
+    <% } %>
+  <% } %>
+  <p role="alert"></p>
+  <div class="actions">
+    <a class="btn" href="<%= item ? base + '/' + item.id : base %>">キャンセル</a>
+    <button class="btn primary"><%= item ? "保存" : "登録" %></button>
+  </div>
+</form>

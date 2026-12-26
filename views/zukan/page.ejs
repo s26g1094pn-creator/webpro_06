@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= item ? item[catalog.name] + " ｜ " : "" %><%= catalog.title %> ｜ よりみち図鑑</title>
+  <link rel="stylesheet" href="/zukan/final.css">
+  <script src="/zukan/final-client.js" defer></script>
+</head>
+<body class="<%= catalog.slug %>">
+  <%- include("icons") %>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><svg aria-hidden="true"><use href="#book"/></svg>よりみち図鑑</a>
+      <nav aria-label="図鑑の切り替え">
+        <% for (const c of catalogs) { %>
+          <a href="/<%= c.slug %>" class="<%= c.slug %>" <%- c === catalog ? 'aria-current="true"' : '' %>>
+            <svg aria-hidden="true"><use href="#<%= c.slug %>"/></svg><%= c.tab %>
+          </a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <% if (view === "list") { %>
+      <%- include("list") %>
+    <% } else { %>
+      <div class="single">
+        <a href="<%= base %>" class="back"><svg aria-hidden="true"><use href="#arrow"/></svg><%= catalog.title %>の一覧に戻る</a>
+        <% if (view === "missing") { %>
+          <section class="panel"><h1>データが見つかりません</h1><p>削除されたか、URLが間違っている可能性があります。</p></section>
+        <% } else { %>
+          <%- include(view) %>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+  <footer class="wrap">データはサーバーを再起動すると初期状態に戻ります。</footer>
+</body>
+</html>
